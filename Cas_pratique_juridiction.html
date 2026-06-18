@@ -3,1190 +3,793 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cas pratique — Choisir la bonne juridiction</title>
+<title>Exercice 3b — Calcul des délais</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
     min-height: 100vh;
-    padding: 20px;
-    color: #1a1a1a;
+    padding: 24px 12px;
+    color: #1f2933;
   }
   .container {
-    max-width: 920px;
+    max-width: 820px;
     margin: 0 auto;
     background: #fff;
-    border-radius: 14px;
+    border-radius: 16px;
     box-shadow: 0 20px 60px rgba(0,0,0,0.25);
     overflow: hidden;
   }
+  /* ===== HEADER ===== */
   .header {
     background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
     color: #fff;
-    padding: 28px 32px;
-  }
-  .header h1 {
-    font-size: 24px;
-    font-weight: 700;
-    margin-bottom: 6px;
-  }
-  .header p {
-    font-size: 14px;
-    opacity: 0.9;
+    padding: 30px 34px 26px;
   }
   .chapter-tag {
     display: inline-block;
-    background: rgba(255,255,255,0.2);
-    padding: 4px 12px;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 5px 12px;
     border-radius: 20px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    margin-bottom: 10px;
-    text-transform: uppercase;
-  }
-  .body {
-    padding: 32px;
-  }
-
-  /* ÉCRAN IDENTITÉ */
-  .identity-screen {
-    text-align: center;
-    padding: 20px 0;
-  }
-  .identity-screen h2 {
-    font-size: 20px;
-    margin-bottom: 8px;
-    color: #1e3c72;
-  }
-  .identity-screen p {
-    color: #555;
-    margin-bottom: 28px;
-    font-size: 14px;
-  }
-  .form-group {
-    margin-bottom: 18px;
-    text-align: left;
-    max-width: 420px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .form-group label {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: #333;
-    margin-bottom: 6px;
-  }
-  .form-group input {
-    width: 100%;
-    padding: 12px 14px;
-    border: 2px solid #d4d9e0;
-    border-radius: 8px;
-    font-size: 15px;
-    transition: border-color 0.2s;
-  }
-  .form-group input:focus {
-    outline: none;
-    border-color: #2a5298;
-  }
-  .btn-start {
-    background: linear-gradient(135deg, #1e3c72, #2a5298);
-    color: #fff;
-    border: none;
-    padding: 14px 40px;
-    border-radius: 8px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: 12px;
-    transition: transform 0.15s, box-shadow 0.15s;
-  }
-  .btn-start:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(30,60,114,0.4);
-  }
-  .btn-start:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-
-  /* INFOS STAGIAIRE */
-  .stagiaire-bar {
-    background: #f0f4f9;
-    padding: 12px 32px;
-    border-bottom: 1px solid #e0e6ee;
-    font-size: 13px;
-    color: #555;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .stagiaire-bar strong { color: #1e3c72; }
-
-  /* PROGRESS */
-  .progress-wrap {
-    margin-bottom: 24px;
-  }
-  .progress-bar {
-    height: 8px;
-    background: #e8edf3;
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #1e3c72, #2a5298);
-    width: 0%;
-    transition: width 0.4s;
-  }
-  .progress-text {
-    margin-top: 8px;
     font-size: 12px;
-    color: #666;
-    text-align: right;
-  }
-
-  /* SITUATIONS */
-  .situation-card {
-    border: 2px solid #e8edf3;
-    border-radius: 12px;
-    margin-bottom: 24px;
-    overflow: hidden;
-    background: #fff;
-  }
-  .situation-header {
-    padding: 14px 20px;
-    color: #fff;
-    font-weight: 700;
-    font-size: 14px;
-    letter-spacing: 0.4px;
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .situation-header .badge {
-    background: rgba(255,255,255,0.25);
-    padding: 3px 10px;
-    border-radius: 12px;
-    font-size: 10px;
-  }
-  .situation-card.commerce .situation-header { background: linear-gradient(135deg, #1e3c72, #2a5298); }
-  .situation-card.civile   .situation-header { background: linear-gradient(135deg, #16a085, #1abc9c); }
-  .situation-card.alim     .situation-header { background: linear-gradient(135deg, #c0392b, #e74c3c); }
-
-  .situation-enonce {
-    background: #fafbfc;
-    padding: 18px 20px;
-    border-bottom: 1px solid #e8edf3;
-    font-size: 14px;
-    line-height: 1.6;
-    color: #333;
-  }
-  .situation-enonce strong { color: #1e3c72; }
-
-  .situation-body {
-    padding: 20px;
-  }
-
-  /* SOUS-QUESTION */
-  .sub-q {
-    margin-bottom: 22px;
-    padding-bottom: 22px;
-    border-bottom: 1px dashed #d4d9e0;
-  }
-  .sub-q:last-child {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
-  }
-  .sub-q-label {
-    font-size: 13px;
-    font-weight: 700;
-    color: #1e3c72;
-    margin-bottom: 6px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .sub-q-label .dot {
-    display: inline-block;
-    background: #2a5298;
-    color: #fff;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    text-align: center;
-    line-height: 22px;
-    font-size: 11px;
-    font-weight: 700;
-  }
-  .sub-q-text {
-    font-size: 14px;
-    color: #444;
-    margin-bottom: 12px;
-    line-height: 1.5;
-  }
-
-  /* Réponses radio */
-  .radio-list { display: grid; gap: 8px; }
-  .radio-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 10px 14px;
-    border: 2px solid #d4d9e0;
-    border-radius: 8px;
-    background: #fff;
-    cursor: pointer;
-    transition: all 0.15s;
-    font-size: 13px;
-    line-height: 1.5;
-    user-select: none;
-  }
-  .radio-item:hover:not(.locked) {
-    border-color: #2a5298;
-    background: #f6f9fd;
-  }
-  .radio-marker {
-    width: 16px;
-    height: 16px;
-    border: 2px solid #b0b7c1;
-    border-radius: 50%;
-    flex-shrink: 0;
-    margin-top: 1px;
-    background: #fff;
-    position: relative;
-    transition: all 0.15s;
-  }
-  .radio-item.selected {
-    border-color: #2a5298;
-    background: #eaf1f9;
-  }
-  .radio-item.selected .radio-marker {
-    border-color: #2a5298;
-    background: #2a5298;
-    box-shadow: inset 0 0 0 3px #fff;
-  }
-  .radio-item.correct { border-color: #28a745; background: #e8f5ec; }
-  .radio-item.correct .radio-marker { border-color: #28a745; background: #28a745; box-shadow: inset 0 0 0 3px #fff; }
-  .radio-item.wrong { border-color: #dc3545; background: #fdecec; }
-  .radio-item.wrong .radio-marker { border-color: #dc3545; background: #dc3545; box-shadow: inset 0 0 0 3px #fff; }
-
-  /* Cases à cocher */
-  .check-list { display: grid; gap: 8px; }
-  .check-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 10px 14px;
-    border: 2px solid #d4d9e0;
-    border-radius: 8px;
-    background: #fff;
-    cursor: pointer;
-    transition: all 0.15s;
-    font-size: 13px;
-    line-height: 1.5;
-    user-select: none;
-  }
-  .check-item:hover:not(.locked) {
-    border-color: #2a5298;
-    background: #f6f9fd;
-  }
-  .check-marker {
-    width: 16px;
-    height: 16px;
-    border: 2px solid #b0b7c1;
-    border-radius: 3px;
-    flex-shrink: 0;
-    margin-top: 1px;
-    background: #fff;
-    position: relative;
-    transition: all 0.15s;
-  }
-  .check-item.selected { border-color: #2a5298; background: #eaf1f9; }
-  .check-item.selected .check-marker {
-    border-color: #2a5298;
-    background: #2a5298;
-  }
-  .check-item.selected .check-marker::after {
-    content: "";
-    position: absolute;
-    left: 3px;
-    top: 0px;
-    width: 5px;
-    height: 9px;
-    border: solid #fff;
-    border-width: 0 2px 2px 0;
-    transform: rotate(45deg);
-  }
-  .check-item.correct { border-color: #28a745; background: #e8f5ec; }
-  .check-item.correct .check-marker { border-color: #28a745; background: #28a745; }
-  .check-item.correct .check-marker::after {
-    content: ""; position: absolute; left: 3px; top: 0px; width: 5px; height: 9px;
-    border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg);
-  }
-  .check-item.wrong { border-color: #dc3545; background: #fdecec; }
-  .check-item.wrong .check-marker { border-color: #dc3545; background: #dc3545; }
-  .check-item.wrong .check-marker::after {
-    content: "✕"; position: absolute; left: 1px; top: -3px; color: #fff;
-    font-size: 13px; font-weight: 700; line-height: 1;
-  }
-  .check-item.missed { border-color: #ffc107; background: #fff8e1; }
-  .check-item.missed .check-marker { border-color: #ffc107; background: #fff8e1; }
-  .check-item.missed .check-marker::after {
-    content: "?"; position: absolute; left: 4px; top: -2px; color: #b07a00;
-    font-size: 12px; font-weight: 800; line-height: 1;
-  }
-
-  .feedback {
-    margin-top: 12px;
-    padding: 12px 14px;
-    border-radius: 6px;
-    font-size: 13px;
-    line-height: 1.5;
-    display: none;
-  }
-  .feedback.show { display: block; }
-  .feedback.ok { background: #e8f5ec; border-left: 4px solid #28a745; color: #155724; }
-  .feedback.ko { background: #fdecec; border-left: 4px solid #dc3545; color: #721c24; }
-  .feedback.partial { background: #fff8e1; border-left: 4px solid #ffc107; color: #856404; }
-  .feedback strong { display: block; margin-bottom: 4px; }
-
-  /* BOUTONS */
-  .actions {
-    margin-top: 24px;
-    text-align: center;
-  }
-  .btn-primary {
-    background: linear-gradient(135deg, #1e3c72, #2a5298);
-    color: #fff;
-    border: none;
-    padding: 14px 36px;
-    border-radius: 8px;
-    font-size: 15px;
     font-weight: 600;
-    cursor: pointer;
-    margin: 6px;
-    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.3px;
+    margin-bottom: 14px;
   }
-  .btn-primary:hover:not(:disabled) {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(30,60,114,0.4);
+  .header h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
+  .header p { font-size: 14px; opacity: 0.92; }
+  /* ===== BODY ===== */
+  .body { padding: 30px 34px 36px; }
+  .screen { display: none; }
+  .screen.active { display: block; animation: fade .35s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* ===== IDENTITÉ ===== */
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-size: 13px; font-weight: 700; color: #1e3c72; margin-bottom: 6px; }
+  .field input {
+    width: 100%; padding: 12px 14px; border: 1.5px solid #d6dde6;
+    border-radius: 8px; font-size: 15px; transition: border-color .2s;
   }
-  .btn-primary:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-  }
-  .btn-secondary {
-    background: #fff;
-    color: #2a5298;
-    border: 2px solid #2a5298;
-    padding: 12px 30px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    margin: 6px;
-    transition: all 0.15s;
-  }
-  .btn-secondary:hover:not(:disabled) { background: #f0f4f9; }
-  .btn-secondary:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    border-color: #aaa;
-    color: #aaa;
+  .field input:focus { outline: none; border-color: #2a5298; }
+  .intro-note {
+    background: #e7f3ff; border-left: 4px solid #2a5298; padding: 14px 16px;
+    border-radius: 6px; font-size: 13.5px; color: #1e3c72; line-height: 1.55; margin-bottom: 24px;
   }
 
-  /* RÉSULTAT */
-  .result-screen { text-align: center; padding: 24px 0; }
+  /* ===== RAPPEL JURIDIQUE ===== */
+  .memo-box {
+    background: #fafbfc; border: 1px solid #e3e8ef; border-radius: 10px;
+    padding: 18px 20px; margin-bottom: 26px;
+  }
+  .memo-box h3 { font-size: 14px; color: #1e3c72; margin-bottom: 10px; }
+  .memo-box ul { list-style: none; }
+  .memo-box li {
+    font-size: 13px; color: #3b4757; line-height: 1.55; padding-left: 18px;
+    position: relative; margin-bottom: 7px;
+  }
+  .memo-box li::before { content: "▸"; position: absolute; left: 0; color: #2a5298; font-weight: 700; }
+  .memo-box .art { color: #c0392b; font-weight: 600; }
+
+  /* ===== SCÉNARIOS ===== */
+  .scenario { border: 1px solid #e3e8ef; border-radius: 12px; margin-bottom: 26px; overflow: hidden; }
+  .scenario-head { padding: 14px 18px; color: #fff; }
+  .scenario-head.facile { background: linear-gradient(135deg, #2a5298, #1e3c72); }
+  .scenario-head.moyen  { background: linear-gradient(135deg, #f39c12, #e67e22); }
+  .scenario-head.piege  { background: linear-gradient(135deg, #dc3545, #c0392b); }
+  .scenario-head .label { font-size: 15px; font-weight: 800; }
+  .scenario-head .badge {
+    display: inline-block; margin-top: 5px; font-size: 11px; font-weight: 600;
+    background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 12px;
+  }
+  .scenario-body { padding: 18px 20px; }
+  .enonce {
+    font-size: 14px; line-height: 1.6; color: #2c3744;
+    background: #f7f9fc; border-radius: 8px; padding: 14px 16px; margin-bottom: 18px;
+  }
+  .date-key { background: #fff3cd; color: #856404; font-weight: 700; padding: 1px 6px; border-radius: 4px; }
+
+  .question { margin-bottom: 20px; }
+  .question .q-label {
+    display: inline-block; font-size: 12px; font-weight: 800; color: #fff;
+    background: #2a5298; padding: 2px 9px; border-radius: 5px; margin-bottom: 8px;
+  }
+  .question .q-text { font-size: 14px; font-weight: 600; color: #1f2933; margin-bottom: 12px; line-height: 1.5; }
+  .option {
+    display: flex; align-items: flex-start; gap: 10px; padding: 11px 14px;
+    border: 1.5px solid #e3e8ef; border-radius: 8px; margin-bottom: 8px;
+    cursor: pointer; font-size: 13.5px; line-height: 1.45; transition: all .15s;
+  }
+  .option:hover { border-color: #b9c6d8; background: #f7f9fc; }
+  .option input { margin-top: 2px; accent-color: #2a5298; }
+  .option.correct { border-color: #28a745; background: #eafaf0; }
+  .option.wrong   { border-color: #dc3545; background: #fdecec; }
+  .option.locked { cursor: default; }
+
+  .explanation {
+    display: none; margin-top: 10px; font-size: 13px; line-height: 1.6;
+    padding: 12px 15px; border-radius: 8px; border-left: 4px solid;
+  }
+  .explanation.show { display: block; }
+  .explanation.ok  { background: #eafaf0; border-color: #28a745; color: #1c5a32; }
+  .explanation.ko  { background: #fdecec; border-color: #dc3545; color: #7c2933; }
+  .explanation .memo { display: block; margin-top: 8px; font-style: italic; color: #555; }
+
+  /* ===== FRISE DRAG & DROP ===== */
+  .timeline-instruction { font-size: 13px; color: #555; margin-bottom: 12px; font-style: italic; }
+  .timeline { list-style: none; margin-bottom: 16px; }
+  .tl-item {
+    display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; margin-bottom: 8px;
+    background: #fff; border: 1.5px solid #d6dde6; border-radius: 9px; cursor: grab;
+    transition: box-shadow .15s, border-color .15s;
+  }
+  .tl-item:active { cursor: grabbing; }
+  .tl-item.dragging { opacity: .5; }
+  .tl-item.over { border-color: #2a5298; box-shadow: 0 0 0 2px rgba(42,82,152,.2); }
+  .tl-handle { color: #98a4b3; font-size: 18px; line-height: 1.2; user-select: none; }
+  .tl-content .tl-id { font-weight: 800; color: #2a5298; margin-right: 6px; }
+  .tl-content .tl-date { font-weight: 700; color: #1e3c72; font-size: 13px; }
+  .tl-content .tl-desc { font-size: 13px; color: #3b4757; line-height: 1.45; margin-top: 2px; }
+  .tl-item.tl-correct { border-color: #28a745; background: #eafaf0; }
+  .tl-item.tl-incorrect { border-color: #dc3545; background: #fdecec; }
+  .tl-feedback { font-size: 13px; font-weight: 600; margin-bottom: 14px; padding: 8px 12px; border-radius: 6px; display: none; }
+  .tl-feedback.show { display: block; }
+  .tl-feedback.ok { background: #eafaf0; color: #1c5a32; }
+  .tl-feedback.ko { background: #fdecec; color: #7c2933; }
+
+  /* ===== BOUTONS ===== */
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .btn-primary, .btn-secondary {
+    border: none; padding: 13px 22px; border-radius: 9px; font-size: 14px;
+    font-weight: 700; cursor: pointer; transition: transform .1s, box-shadow .2s;
+  }
+  .btn-primary { background: linear-gradient(135deg, #2a5298, #1e3c72); color: #fff; box-shadow: 0 4px 14px rgba(30,60,114,.3); }
+  .btn-primary:hover { transform: translateY(-1px); }
+  .btn-primary:disabled { background: #b9c6d8; box-shadow: none; cursor: not-allowed; transform: none; }
+  .btn-secondary { background: #eef2f7; color: #1e3c72; }
+  .btn-secondary:hover { background: #e0e8f2; }
+  .btn-validate { background: linear-gradient(135deg, #2a5298, #1e3c72); color:#fff; border:none; padding:10px 18px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; }
+  .btn-validate:disabled { background:#b9c6d8; cursor:not-allowed; }
+
+  /* ===== RÉSULTATS ===== */
   .score-circle {
-    width: 140px;
-    height: 140px;
-    border-radius: 50%;
-    margin: 0 auto 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    color: #fff;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    width: 140px; height: 140px; border-radius: 50%; margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center; flex-direction: column;
+    color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.15);
   }
   .score-circle.excellent { background: linear-gradient(135deg, #28a745, #20c997); }
   .score-circle.good      { background: linear-gradient(135deg, #2a5298, #1e3c72); }
   .score-circle.average   { background: linear-gradient(135deg, #f39c12, #e67e22); }
   .score-circle.poor      { background: linear-gradient(135deg, #dc3545, #c0392b); }
-  .score-circle .score-value { font-size: 32px; font-weight: 800; }
+  .score-circle .score-value { font-size: 34px; font-weight: 800; }
   .score-circle .score-label { font-size: 12px; opacity: 0.95; margin-top: 2px; }
-  .result-message {
-    font-size: 17px;
-    font-weight: 600;
-    margin-bottom: 8px;
-    color: #1e3c72;
-  }
-  .result-detail { color: #666; font-size: 14px; margin-bottom: 24px; }
+  .result-message { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: #1e3c72; text-align: center; }
+  .result-detail { color: #666; font-size: 14px; margin-bottom: 24px; text-align: center; }
   .pdf-info {
-    background: #fff3cd;
-    border-left: 4px solid #ffc107;
-    padding: 12px 16px;
-    border-radius: 6px;
-    text-align: left;
-    font-size: 13px;
-    color: #856404;
-    margin: 20px 0;
+    background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px;
+    border-radius: 6px; font-size: 13px; color: #856404; margin: 20px 0;
   }
   .pdf-info strong { display: block; margin-bottom: 4px; }
   .note {
-    background: #e7f3ff;
-    border-left: 4px solid #2a5298;
-    padding: 12px 16px;
-    border-radius: 6px;
-    text-align: left;
-    font-size: 13px;
-    color: #1e3c72;
-    margin: 16px 0;
-    line-height: 1.5;
+    background: #e7f3ff; border-left: 4px solid #2a5298; padding: 12px 16px;
+    border-radius: 6px; font-size: 13px; color: #1e3c72; margin: 16px 0; line-height: 1.5;
   }
-
-  /* Récap détaillé */
   .recap-block {
-    border-left: 4px solid #2a5298;
-    background: #fafbfc;
-    padding: 14px 16px;
-    border-radius: 6px;
-    margin-bottom: 14px;
-    text-align: left;
+    border-left: 4px solid #2a5298; background: #fafbfc; padding: 14px 16px;
+    border-radius: 6px; margin-bottom: 14px;
   }
-  .recap-block .recap-title {
-    font-size: 13px;
-    font-weight: 700;
-    color: #1e3c72;
-    margin-bottom: 6px;
-  }
-  .recap-block .recap-line {
-    font-size: 12px;
-    color: #444;
-    margin-bottom: 4px;
-    line-height: 1.5;
-  }
+  .recap-block .recap-title { font-size: 13px; font-weight: 700; color: #1e3c72; margin-bottom: 6px; }
+  .recap-block .recap-line { font-size: 12.5px; color: #444; margin-bottom: 4px; line-height: 1.5; }
   .recap-block .recap-line .lbl { color: #666; }
+  .recap-block .ok { color: #1c5a32; font-weight: 700; }
+  .recap-block .ko { color: #b3253a; font-weight: 700; }
 </style>
 </head>
 <body>
-
 <div class="container">
   <div class="header">
-    <div class="chapter-tag">Module Recouvrement · Injonction de payer</div>
-    <h1>Cas pratique — Choisir la bonne juridiction</h1>
-    <p>3 mini-situations · Juridiction, recevabilité et pièces à joindre</p>
+    <div class="chapter-tag">Module 1/2 · Introduction d'une action en justice</div>
+    <h1>Exercice 3b — Calcul des délais</h1>
+    <p>Forclusion, caducité, opposition tardive · 4 scénarios chronologiques</p>
   </div>
 
-  <!-- ÉCRAN 1 : Identité -->
-  <div id="screen-identity" class="body">
-    <div class="identity-screen">
-      <h2>Avant de commencer</h2>
-      <p>Merci de renseigner vos informations pour personnaliser votre attestation.</p>
-      <div class="form-group">
-        <label for="nom">Nom</label>
-        <input type="text" id="nom" placeholder="Votre nom de famille" autocomplete="family-name">
+  <div class="body">
+
+    <!-- ÉCRAN 1 — IDENTITÉ -->
+    <div class="screen active" id="screen-identity">
+      <div class="intro-note">
+        <strong>Avant de commencer.</strong> Cet exercice de 8 minutes comprend 3 scénarios à choix multiples et 1 frise chronologique à reconstituer.
+        Renseignez votre identité : elle figurera sur l'attestation PDF générée à la fin.
       </div>
-      <div class="form-group">
+      <div class="field">
         <label for="prenom">Prénom</label>
         <input type="text" id="prenom" placeholder="Votre prénom" autocomplete="given-name">
       </div>
-      <button class="btn-start" id="btn-start" disabled onclick="startQuiz()">Commencer le cas pratique</button>
-    </div>
-  </div>
-
-  <!-- ÉCRAN 2 : Cas pratique -->
-  <div id="screen-quiz" style="display:none;">
-    <div class="stagiaire-bar">
-      <span>Stagiaire : <strong id="stagiaire-name"></strong></span>
-      <span id="date-quiz"></span>
-    </div>
-    <div class="body">
-      <div class="progress-wrap">
-        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
-        <div class="progress-text" id="progress-text">0 / 9 réponses fournies</div>
+      <div class="field">
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" placeholder="Votre nom" autocomplete="family-name">
       </div>
-      <div id="situations-container"></div>
       <div class="actions">
-        <button class="btn-primary" id="btn-validate" disabled onclick="validateQuiz()">Valider mes réponses</button>
+        <button class="btn-primary" onclick="startExercise()">Commencer l'exercice →</button>
       </div>
     </div>
-  </div>
 
-  <!-- ÉCRAN 3 : Résultat -->
-  <div id="screen-result" style="display:none;">
-    <div class="stagiaire-bar">
-      <span>Stagiaire : <strong id="stagiaire-name-2"></strong></span>
-      <span id="date-quiz-2"></span>
-    </div>
-    <div class="body">
-      <div class="result-screen">
-        <div class="score-circle" id="score-circle">
-          <div class="score-value" id="score-value">0/9</div>
-          <div class="score-label" id="score-label">Score</div>
-        </div>
-        <div class="result-message" id="result-message"></div>
-        <div class="result-detail" id="result-detail"></div>
-
-        <div class="pdf-info">
-          <strong>⚠ Attention</strong>
-          Vous pouvez générer votre attestation au format PDF <u>une seule fois</u>. Après téléchargement, vous pourrez refaire le cas pratique, mais aucun nouveau PDF ne pourra être généré.
-        </div>
-
-        <div class="actions">
-          <button class="btn-primary" id="btn-pdf" onclick="generatePDF()">📄 Télécharger mon attestation PDF</button>
-          <button class="btn-secondary" id="btn-restart" onclick="restartQuiz()">↻ Refaire le cas pratique</button>
-        </div>
-
-        <div class="note" id="note-after-pdf" style="display:none;">
-          ✓ Votre PDF a été téléchargé. Vous pouvez refaire le cas pratique si vous le souhaitez, mais le bouton de génération PDF est désormais désactivé pour cette session.
-        </div>
-
-        <div id="detailed-results" style="margin-top:30px; text-align:left;"></div>
+    <!-- ÉCRAN 2 — EXERCICE -->
+    <div class="screen" id="screen-exercise">
+      <div class="memo-box">
+        <h3>Rappel — les règles à mobiliser</h3>
+        <ul>
+          <li><strong>Délai d'opposition : 1 mois</strong> à compter de la signification de l'ordonnance <span class="art">(art. 1416 CPC)</span>.</li>
+          <li><strong>Point de départ :</strong> signification <em>à personne</em> → date de la signification. Signification <em>non faite à personne</em> → le délai ne court qu'à compter du premier acte signifié à personne, ou à défaut de la première mesure d'exécution rendant les biens indisponibles <span class="art">(art. 1416 al. 2 CPC)</span>.</li>
+          <li><strong>Caducité :</strong> l'ordonnance non signifiée dans les <strong>6 mois</strong> de sa date est <em>non avenue</em> <span class="art">(art. 1411 al. 2 CPC)</span>.</li>
+          <li><strong>Computation :</strong> de quantième à quantième ; le jour de l'acte ne compte pas ; si le délai expire un samedi, dimanche ou jour férié, il est prorogé au premier jour ouvrable suivant <span class="art">(art. 641 et 642 CPC)</span>.</li>
+        </ul>
       </div>
+
+      <div id="scenarios-container"></div>
+
+      <div class="actions" style="margin-top:10px;">
+        <button class="btn-primary" id="btn-finish" onclick="finishExercise()" disabled>Voir mon résultat →</button>
+      </div>
+      <div class="note" id="finish-hint">Validez chaque scénario pour débloquer votre résultat.</div>
     </div>
+
+    <!-- ÉCRAN 3 — RÉSULTATS -->
+    <div class="screen" id="screen-results">
+      <div class="score-circle" id="score-circle">
+        <div class="score-value" id="score-value">0/0</div>
+        <div class="score-label" id="score-pct">0 %</div>
+      </div>
+      <div class="result-message" id="result-message"></div>
+      <div class="result-detail" id="result-detail"></div>
+
+      <div class="pdf-info">
+        <strong>Attestation PDF</strong>
+        Téléchargez votre attestation nominative reprenant votre score et le détail de vos réponses. Un seul téléchargement par session.
+      </div>
+
+      <div class="actions">
+        <button class="btn-primary" id="btn-pdf" onclick="generatePDF()">📄 Télécharger mon attestation PDF</button>
+        <button class="btn-secondary" id="btn-restart" onclick="restartExercise()">↻ Refaire l'exercice</button>
+      </div>
+
+      <div class="note" id="note-after-pdf" style="display:none;">
+        ✓ Votre PDF a été téléchargé. Vous pouvez refaire l'exercice, mais le bouton de génération PDF est désactivé pour cette session.
+      </div>
+
+      <div id="detailed-results" style="margin-top:30px;"></div>
+    </div>
+
   </div>
 </div>
 
 <script>
 /* ════════════════════════════════════════════════════════════
-   DONNÉES — 3 SITUATIONS × 3 QUESTIONS
+   DONNÉES — 3 SCÉNARIOS QCM + 1 FRISE CHRONOLOGIQUE
    ════════════════════════════════════════════════════════════ */
 const SITUATIONS = [
   {
-    id: "commerce",
-    label: "Situation n°1 — Litige commercial",
-    badge: "Commercial",
-    enonce: `La <strong>SARL DUPONT MENUISERIE</strong> (Roubaix) a livré et posé des cuisines équipées dans les locaux professionnels de la <strong>SAS LE GOURMAND</strong> (restaurant à Lille), pour un montant total de <strong>18 400 €</strong>. La facture, datée du 12 janvier, est échue depuis plus de 60 jours. Malgré une mise en demeure restée sans réponse, aucun paiement n'a été effectué. La SARL DUPONT souhaite engager une procédure d'injonction de payer.`,
+    id: "facile", cssClass: "facile",
+    label: "Scénario 1 — Niveau facile", badge: "Signification à personne",
+    enonce: `La société <strong>CONCILIAN</strong> obtient une ordonnance portant injonction de payer le <span class="date-key">5 février 2026</span> contre M. DURAND, pour une créance de <strong>8 400 €</strong>.<br><br>Le commissaire de justice signifie l'ordonnance à M. DURAND <strong>en mains propres, à son domicile</strong>, le <span class="date-key">12 mars 2026</span>. M. DURAND souhaite faire opposition.`,
     questions: [
       {
-        type: "radio",
         label: "Q1.1",
-        text: "Quelle est la juridiction compétente pour traiter cette requête en injonction de payer ?",
+        text: "Quel est le point de départ du délai d'opposition ?",
         options: [
-          "Tribunal judiciaire (TJ) du domicile du débiteur",
-          "Tribunal de commerce (TC) du ressort du débiteur",
-          "Juge de proximité du lieu de livraison",
-          "Conseil de prud'hommes"
+          "Le 5 février 2026 (date de l'ordonnance)",
+          "Le 12 mars 2026 (date de la signification à personne)",
+          "Le 13 mars 2026 (lendemain de la signification)",
+          "Le délai n'a pas encore commencé à courir"
         ],
         correct: 1,
-        explanation: "Tribunal de commerce. Le litige oppose deux sociétés commerciales (SARL et SAS), commerçantes par la forme. Il porte sur un acte de commerce entre commerçants : la compétence du TC est de droit (art. L. 721-3 C. com.). La requête est portée devant le président du TC du ressort du débiteur. Le juge de proximité a été supprimé le 1er juillet 2017."
+        explanation: "La signification a été faite à personne le 12 mars 2026 : c'est cette date qui constitue le point de départ du délai d'un mois (art. 1416 al. 1 CPC). La date de l'ordonnance (5 février) est sans incidence. Le délai se compte de quantième à quantième à compter de cette date.",
+        memo: "💡 Signification à personne = règle simple, 1 mois de quantième à quantième."
       },
       {
-        type: "radio",
         label: "Q1.2",
-        text: "La créance est-elle recevable en procédure d'injonction de payer ?",
+        text: "Jusqu'à quelle date M. DURAND peut-il valablement former opposition ?",
         options: [
-          "Non : le montant est trop élevé pour cette procédure",
-          "Non : il faut passer obligatoirement par une assignation au fond",
-          "Oui : la créance est contractuelle, certaine, liquide et exigible",
-          "Oui, mais uniquement après une seconde mise en demeure"
+          "Jusqu'au 12 avril 2026 inclus",
+          "Jusqu'au 13 avril 2026 inclus",
+          "Jusqu'au 5 mars 2026 inclus",
+          "Il n'a aucun délai à respecter"
         ],
-        correct: 2,
-        explanation: "Recevable. La créance remplit les trois conditions cumulatives (certaine, liquide, exigible) et présente une cause contractuelle (contrat de fourniture et pose). L'injonction de payer n'est plafonnée par aucun montant maximum depuis la réforme. Une seule mise en demeure suffit, et la signification au débiteur ne se fait qu'après l'ordonnance."
-      },
-      {
-        type: "check",
-        label: "Q1.3",
-        text: "Cochez TOUTES les pièces à joindre à la requête (plusieurs réponses possibles) :",
-        options: [
-          "Le devis ou bon de commande accepté",
-          "La facture impayée",
-          "La copie de la mise en demeure et son AR",
-          "Un extrait Kbis du débiteur",
-          "Un certificat de non-paiement émis par la banque du créancier",
-          "Le relevé de compte client"
-        ],
-        correctSet: [0, 1, 2, 3, 5],
-        explanation: "Pièces requises : devis/BC accepté (preuve du contrat), facture (preuve du montant), mise en demeure + AR (preuve de l'interpellation), extrait Kbis du débiteur (preuve de l'existence et identification), relevé de compte client (preuve de l'absence de règlement). Le « certificat de non-paiement » est spécifique au chèque sans provision (art. L. 131-73 CMF) — il n'a aucune utilité ici."
+        correct: 1,
+        explanation: "Le délai d'un mois se compte du 12 mars au 12 avril 2026. Or le 12 avril 2026 est un DIMANCHE : le délai est prorogé au premier jour ouvrable suivant, soit le LUNDI 13 AVRIL 2026 inclus (art. 642 CPC).",
+        memo: "💡 Toujours vérifier le calendrier : un délai qui tombe un week-end est prorogé."
       }
     ]
   },
   {
-    id: "civile",
-    label: "Situation n°2 — Litige civil",
-    badge: "Civil",
-    enonce: `Monsieur <strong>MARTIN</strong>, particulier propriétaire, loue un appartement à Mademoiselle <strong>LEROY</strong>, étudiante, pour un loyer mensuel de <strong>620 €</strong> charges comprises. Depuis 5 mois, le loyer n'est plus payé. La dette locative s'élève à <strong>3 100 €</strong>. Une mise en demeure par LRAR est restée sans effet. M. MARTIN souhaite obtenir rapidement un titre exécutoire.`,
+    id: "moyen1", cssClass: "moyen",
+    label: "Scénario 2 — Niveau moyen", badge: "Signification à domicile + mesure d'exécution",
+    enonce: `La société <strong>CONCILIAN</strong> obtient une ordonnance portant injonction de payer contre la <strong>SARL BATIPLUS</strong> (gérée par M. PETIT), pour une créance de <strong>11 900 €</strong>.<br><br>L'ordonnance est signifiée le <span class="date-key">3 avril 2026</span> au siège de la SARL, l'acte étant remis à une employée — <strong>signification à domicile, non à personne</strong>.<br><br>Sans opposition apparente, CONCILIAN engage une <strong>saisie-attribution</strong> sur le compte bancaire de la SARL le <span class="date-key">8 juin 2026</span>, signifiée au gérant M. PETIT <strong>en personne</strong> le <span class="date-key">11 juin 2026</span>.`,
     questions: [
       {
-        type: "radio",
         label: "Q2.1",
-        text: "Quelle est la juridiction compétente pour traiter cette requête en injonction de payer ?",
+        text: "La signification initiale du 3 avril (remise à une employée) a-t-elle fait courir le délai d'opposition ?",
         options: [
-          "Tribunal de commerce du domicile du bailleur",
-          "Tribunal judiciaire (TJ) du domicile du débiteur",
-          "Tribunal d'instance du lieu de l'immeuble",
-          "Juge de proximité du lieu de l'immeuble"
+          "Oui, toute signification fait courir le délai d'un mois",
+          "Non : faute de signification à personne, le délai ne court qu'à compter du premier acte signifié à personne ou de la première mesure d'exécution rendant les biens indisponibles",
+          "Oui, à compter de la prise de connaissance effective par le gérant",
+          "Non, et aucun délai ne pourra jamais courir"
         ],
         correct: 1,
-        explanation: "Tribunal judiciaire. Le litige concerne une créance civile (loyers d'habitation) entre deux particuliers. Depuis la loi du 23 mars 2019, le TJ traite l'ensemble des créances civiles, quel que soit leur montant — le tribunal d'instance a été fusionné avec le TGI au sein du TJ. La requête est portée devant le juge des contentieux de la protection (JCP), compétent au sein du TJ pour les baux d'habitation."
+        explanation: "La signification n'a pas été faite à personne (remise à une employée). L'art. 1416 al. 2 CPC prévoit alors que le délai court à compter du premier acte signifié à personne ou, à défaut, de la première mesure d'exécution rendant indisponibles les biens du débiteur. La prise de connaissance effective par le gérant est sans incidence juridique.",
+        memo: "💡 Signification à domicile ≠ signification à personne."
       },
       {
-        type: "radio",
         label: "Q2.2",
-        text: "La créance est-elle recevable en procédure d'injonction de payer ?",
+        text: "Quel est le nouveau point de départ du délai d'opposition après la saisie-attribution ?",
         options: [
-          "Non : les loyers ne peuvent pas être recouvrés par cette procédure",
-          "Oui : la créance est contractuelle (bail), certaine, liquide et exigible",
-          "Oui, mais le débiteur étant un particulier, une autorisation du juge est requise",
-          "Non : il faut d'abord obtenir une résiliation judiciaire du bail"
+          "Le 8 juin 2026 (date de la saisie)",
+          "Le 11 juin 2026 (signification de la saisie au gérant en personne)",
+          "Le 12 juin 2026 (lendemain)",
+          "Aucun nouveau délai ne court, l'opposition est forclose"
         ],
         correct: 1,
-        explanation: "Recevable. La créance résulte d'un contrat (le bail), elle est certaine (les loyers sont dus), liquide (montant chiffré) et exigible (échéances dépassées). L'injonction de payer est ouverte aux créances civiles sans condition particulière liée à la qualité du débiteur. La résiliation du bail relève d'une procédure distincte (impayés persistants), mais elle n'est pas un préalable à l'IP pour les loyers dus."
+        explanation: "La saisie-attribution est une mesure d'exécution rendant indisponibles les fonds. Elle est ici signifiée au gérant en personne le 11 juin 2026 : c'est cette date qui constitue le point de départ du délai. Si elle n'avait été signifiée qu'à domicile, c'est la date de la saisie elle-même (8 juin) qui aurait été retenue.",
+        memo: "💡 La signification à personne d'une mesure d'exécution = double effet déclencheur."
       },
       {
-        type: "check",
         label: "Q2.3",
-        text: "Cochez TOUTES les pièces à joindre à la requête (plusieurs réponses possibles) :",
+        text: "Jusqu'à quelle date la SARL peut-elle former opposition ?",
         options: [
-          "Le contrat de bail signé",
-          "Le décompte détaillé des loyers et charges impayés",
-          "La copie de la mise en demeure et son AR",
-          "Un commandement de payer délivré par commissaire de justice",
-          "La copie de la carte d'identité du locataire",
-          "Une pièce justifiant l'identité du bailleur"
+          "Jusqu'au 8 juillet 2026 inclus",
+          "Jusqu'au 11 juillet 2026 inclus",
+          "Jusqu'au 13 juillet 2026 inclus (le 11 juillet étant un samedi)",
+          "L'opposition est forclose"
         ],
-        correctSet: [0, 1, 2, 5],
-        explanation: "Pièces requises : le bail (preuve du contrat), le décompte détaillé loyers + charges (preuve du montant exact), la mise en demeure + AR (preuve de l'interpellation), et la pièce d'identité du bailleur (justifie l'identité du créancier requérant). Le commandement de payer relève de la procédure spécifique de résiliation du bail (loi du 6 juillet 1989) — il n'est pas requis pour une IP. La pièce d'identité du locataire n'est pas exigée du créancier, qui ne la détient d'ailleurs pas."
+        correct: 2,
+        explanation: "Le délai d'un mois part du 11 juin 2026 et expire le 11 juillet 2026. Or le 11 juillet 2026 est un SAMEDI : le délai est prorogé au premier jour ouvrable suivant, le LUNDI 13 JUILLET 2026 inclus (art. 642 CPC). Le 14 juillet étant férié, on s'arrête bien au 13.",
+        memo: "💡 Vérifier systématiquement week-ends ET jours fériés."
       }
     ]
   },
   {
-    id: "alim",
-    label: "Situation n°3 — Créance alimentaire",
-    badge: "Alimentaire",
-    enonce: `Madame <strong>DUBOIS</strong>, divorcée, est créancière d'une pension alimentaire de <strong>350 €/mois</strong> au bénéfice de ses deux enfants mineurs, fixée par un jugement de divorce. Son ex-conjoint, Monsieur <strong>DUBOIS</strong>, n'a plus versé la pension depuis 4 mois, soit un arriéré de <strong>1 400 €</strong>. Madame DUBOIS envisage une procédure d'injonction de payer pour obtenir rapidement un titre exécutoire.`,
+    id: "moyen2", cssClass: "moyen",
+    label: "Scénario 3 — Niveau moyen", badge: "Caducité — 6 mois",
+    enonce: `La société <strong>CONCILIAN</strong> obtient une ordonnance portant injonction de payer le <span class="date-key">15 mars 2025</span> contre Mme LEROY, pour une créance impayée de <strong>6 200 €</strong>.<br><br>Pour des raisons internes (changement d'huissier, dossier égaré), l'ordonnance n'est signifiée à Mme LEROY que le <span class="date-key">22 septembre 2025</span>, à son domicile, en mains propres.<br><br>Mme LEROY consulte un avocat et envisage de former opposition.`,
     questions: [
       {
-        type: "radio",
         label: "Q3.1",
-        text: "Quelle est la juridiction compétente pour traiter cette requête en injonction de payer ?",
+        text: "La signification du 22 septembre 2025 est-elle valable ?",
         options: [
-          "Tribunal judiciaire (TJ) — juge aux affaires familiales",
-          "Tribunal de commerce du domicile du débiteur",
-          "Aucune — la procédure d'injonction de payer n'est pas ouverte pour les créances alimentaires",
-          "Juge de l'exécution du domicile du créancier"
+          "Oui, la signification à personne est régulière en la forme, l'opposition reste donc ouverte",
+          "Non : l'ordonnance n'ayant pas été signifiée dans les 6 mois de sa date, elle est non avenue (art. 1411 al. 2 CPC)",
+          "Oui, mais le délai d'opposition de Mme LEROY est réduit de moitié",
+          "Cela dépend de l'accord de Mme LEROY"
         ],
-        correct: 2,
-        explanation: "Aucune juridiction n'est compétente pour une IP dans ce cas. La procédure d'injonction de payer (art. 1405 CPC) est expressément réservée aux créances ayant une cause contractuelle ou résultant d'une obligation à caractère statutaire. Les créances alimentaires sont exclues : elles relèvent de procédures spécifiques (paiement direct par l'employeur, recouvrement public par l'ARIPA/CAF, saisie-attribution sur le fondement du jugement de divorce qui constitue déjà un titre exécutoire)."
+        correct: 1,
+        explanation: "L'art. 1411 al. 2 CPC est sans ambiguïté : l'ordonnance d'injonction de payer est non avenue si elle n'a pas été signifiée dans les six mois de sa date. L'ordonnance du 15 mars 2025 devait être signifiée au plus tard le 15 septembre 2025. La signification du 22 septembre est tardive : l'ordonnance est privée d'effet, peu importe qu'elle soit régulière en la forme.",
+        memo: "💡 La caducité des 6 mois est automatique : pas besoin de la faire constater."
       },
       {
-        type: "radio",
         label: "Q3.2",
-        text: "Quelle est la voie procédurale appropriée pour Madame DUBOIS ?",
+        text: "Quelle était la date limite de signification de l'ordonnance ?",
         options: [
-          "Déposer une requête en injonction de payer devant le TJ",
-          "Engager une action au fond devant le tribunal de commerce",
-          "Saisir l'ARIPA ou utiliser le jugement de divorce comme titre exécutoire pour engager des mesures d'exécution",
-          "Attendre que l'arriéré dépasse 5 000 € avant toute action"
+          "Le 15 août 2025",
+          "Le 15 septembre 2025",
+          "Le 15 octobre 2025",
+          "Le 31 décembre 2025"
         ],
-        correct: 2,
-        explanation: "Le jugement de divorce constitue déjà un titre exécutoire — il n'est pas nécessaire d'en obtenir un nouveau. Madame DUBOIS peut directement faire pratiquer une saisie-attribution sur les comptes ou les revenus de son ex-conjoint par commissaire de justice. Elle peut aussi recourir au paiement direct par l'employeur (art. L. 213-1 CPCE) ou à l'ARIPA (Agence de recouvrement et d'intermédiation des pensions alimentaires), qui prend en charge le recouvrement gratuitement."
+        correct: 1,
+        explanation: "Le délai de 6 mois se compte de quantième à quantième à partir de la date de l'ordonnance : du 15 mars au 15 septembre 2025 inclus. C'est un délai préfix, non susceptible de prorogation conventionnelle. Conséquence : le créancier n'a plus de titre et doit présenter une nouvelle requête (si la créance reste fondée et non prescrite) ou choisir une autre voie.",
+        memo: "💡 Poser une alerte à J-30 et J-15 du délai de 6 mois dès l'obtention de l'ordonnance."
+      }
+    ]
+  },
+  {
+    id: "piege", cssClass: "piege",
+    label: "Scénario 4 — Frise chronologique · NIVEAU PIÈGE", badge: "Opposition tardive",
+    enonce: `La société <strong>CONCILIAN</strong> obtient une ordonnance d'injonction de payer le <span class="date-key">4 avril 2025</span> contre M. MERCIER, pour une créance de <strong>14 500 €</strong>.<br><br>5 événements sont survenus dans le dossier — <strong>placez-les dans l'ordre chronologique</strong> par glisser-déposer, puis répondez aux 2 questions.`,
+    timeline: {
+      events: [
+        { id: "A", date: "4 avril 2025",     desc: "L'ordonnance portant injonction de payer est rendue par le juge." },
+        { id: "B", date: "18 juin 2025",     desc: "Signification de l'ordonnance par commissaire de justice, à domicile, remise à l'épouse de M. MERCIER (non à personne)." },
+        { id: "C", date: "25 août 2025",     desc: "M. MERCIER envoie une LRAR au greffe pour former opposition." },
+        { id: "D", date: "12 novembre 2025", desc: "Saisie-attribution signifiée à personne à M. MERCIER sur son compte bancaire." },
+        { id: "E", date: "8 décembre 2025",  desc: "M. MERCIER forme une nouvelle opposition par déclaration au greffe." }
+      ],
+      correctOrder: ["A", "B", "C", "D", "E"]
+    },
+    questions: [
+      {
+        label: "Q4.1",
+        text: "L'opposition formée le 25 août 2025 (événement C) est-elle recevable ?",
+        options: [
+          "Oui, elle a été formée dans les 2 mois de la signification du 18 juin",
+          "Oui : la signification n'ayant pas été faite à personne, aucun délai d'opposition n'avait été déclenché, l'opposition reste recevable",
+          "Non, elle est tardive car formée plus d'un mois après la signification du 18 juin",
+          "Non, car elle aurait dû être formée par acte de commissaire de justice"
+        ],
+        correct: 1,
+        explanation: "La signification du 18 juin n'ayant PAS été faite à personne (remise à l'épouse), elle n'a pas déclenché le délai d'opposition d'un mois (art. 1416 al. 2 CPC). L'opposition du 25 août est donc parfaitement recevable. Attention : ce n'est pas qu'elle « bénéficie d'un délai plus long », c'est que le délai n'est tout simplement pas encore parti. L'opposition peut être formée par déclaration au greffe ou par LRAR — pas besoin d'huissier.",
+        memo: "💡 Le piège classique : confondre « délai écoulé » et « délai jamais déclenché »."
       },
       {
-        type: "check",
-        label: "Q3.3",
-        text: "Quel(s) motif(s) justifie(nt) l'exclusion des créances alimentaires de l'injonction de payer ? (plusieurs réponses possibles)",
+        label: "Q4.2",
+        text: "À partir de quel événement le délai d'opposition d'un mois a-t-il finalement commencé à courir ?",
         options: [
-          "Le caractère non contractuel de la créance alimentaire",
-          "L'existence d'un titre exécutoire préalable (jugement ou convention homologuée)",
-          "L'existence de procédures spécifiques mieux adaptées (paiement direct, ARIPA)",
-          "Le montant souvent modeste de la créance",
-          "La nécessité d'un traitement personnalisé par un juge spécialisé (JAF)",
-          "L'application de l'article 1405 du CPC qui exclut expressément ces créances"
+          "À partir de la signification du 18 juin 2025 (événement B)",
+          "À partir de la saisie-attribution signifiée à personne le 12 novembre 2025 (événement D)",
+          "À partir de l'opposition du 25 août 2025 (événement C)",
+          "Le délai n'a jamais couru, l'opposition est impossible"
         ],
-        correctSet: [0, 1, 2, 5],
-        explanation: "Quatre motifs principaux justifient cette exclusion : (1) la créance alimentaire n'a pas de cause contractuelle, elle découle d'un devoir légal (filiation, mariage) — art. 203 et 371-2 C. civ. ; (2) un titre exécutoire existe déjà (jugement, convention homologuée), rendant l'IP redondante ; (3) des dispositifs publics gratuits et efficaces (ARIPA, paiement direct) sont prévus ; (4) l'art. 1405 CPC limite expressément l'IP aux créances contractuelles ou statutaires. Le montant et la spécialisation du JAF ne sont pas les motifs juridiques de cette exclusion."
+        correct: 1,
+        explanation: "À défaut d'acte signifié à personne, le délai court à compter de la première mesure d'exécution rendant les biens indisponibles, signifiée à personne (art. 1416 al. 2 CPC) : ici la saisie-attribution du 12 novembre 2025. Le délai d'un mois expirait donc le 12 décembre 2025. La nouvelle opposition du 8 décembre (événement E) est ainsi formée dans les délais — et de toute façon, l'opposition du 25 août était déjà recevable.",
+        memo: "💡 La mesure d'exécution signifiée à personne ferme enfin la fenêtre d'opposition."
       }
     ]
   }
 ];
 
-/* Total questions */
-const TOTAL_Q = SITUATIONS.reduce((acc, s) => acc + s.questions.length, 0);
-
 /* ════════════════════════════════════════════════════════════
-   STATE
+   ÉTAT
    ════════════════════════════════════════════════════════════ */
 const state = {
-  nom: "",
-  prenom: "",
-  answers: {},      // { "0-0": idx (radio) ou [idx...] (check) }
-  validated: false,
-  score: 0,
-  pdfGenerated: false,
-  dateQuiz: null
+  prenom: "", nom: "", dateQuiz: null,
+  answers: {},          // key "s{idx}q{qi}" -> chosen index
+  timelineCorrect: null,
+  validated: {},        // key scenario idx -> true
+  pdfGenerated: false
 };
 
-/* ════════════════════════════════════════════════════════════
-   IDENTITÉ
-   ════════════════════════════════════════════════════════════ */
-document.getElementById("nom").addEventListener("input", checkIdentity);
-document.getElementById("prenom").addEventListener("input", checkIdentity);
+let TOTAL_Q = 0;
+SITUATIONS.forEach(s => {
+  TOTAL_Q += s.questions.length;
+  if (s.timeline) TOTAL_Q += 1; // la frise compte pour 1 point
+});
 
-function checkIdentity() {
-  const nom = document.getElementById("nom").value.trim();
-  const prenom = document.getElementById("prenom").value.trim();
-  document.getElementById("btn-start").disabled = !(nom.length > 0 && prenom.length > 0);
+/* ════════════════════════════════════════════════════════════
+   NAVIGATION
+   ════════════════════════════════════════════════════════════ */
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function startQuiz() {
-  state.nom = document.getElementById("nom").value.trim().toUpperCase();
-  state.prenom = document.getElementById("prenom").value.trim();
-  state.prenom = state.prenom.charAt(0).toUpperCase() + state.prenom.slice(1).toLowerCase();
-  state.dateQuiz = new Date();
-
-  const fullName = state.prenom + " " + state.nom;
-  document.getElementById("stagiaire-name").textContent = fullName;
-  document.getElementById("stagiaire-name-2").textContent = fullName;
-
-  const dateStr = state.dateQuiz.toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
-  document.getElementById("date-quiz").textContent = dateStr;
-  document.getElementById("date-quiz-2").textContent = dateStr;
-
-  document.getElementById("screen-identity").style.display = "none";
-  document.getElementById("screen-quiz").style.display = "block";
-
-  renderSituations();
+function startExercise() {
+  const p = document.getElementById('prenom').value.trim();
+  const n = document.getElementById('nom').value.trim();
+  if (!p || !n) { alert("Merci de renseigner votre prénom et votre nom."); return; }
+  state.prenom = p; state.nom = n; state.dateQuiz = new Date();
+  renderScenarios();
+  show('screen-exercise');
 }
 
 /* ════════════════════════════════════════════════════════════
-   RENDU DES SITUATIONS
+   RENDU DES SCÉNARIOS
    ════════════════════════════════════════════════════════════ */
-function renderSituations() {
-  const container = document.getElementById("situations-container");
-  let html = "";
+function renderScenarios() {
+  const c = document.getElementById('scenarios-container');
+  c.innerHTML = '';
+  SITUATIONS.forEach((s, si) => {
+    const sc = document.createElement('div');
+    sc.className = 'scenario';
+    let html = `
+      <div class="scenario-head ${s.cssClass}">
+        <div class="label">${s.label}</div>
+        <span class="badge">${s.badge}</span>
+      </div>
+      <div class="scenario-body">
+        <div class="enonce">${s.enonce}</div>`;
 
-  SITUATIONS.forEach((sit, sIdx) => {
-    html += `
-      <div class="situation-card ${sit.id}">
-        <div class="situation-header">
-          <span>${sit.label}</span>
-          <span class="badge">${sit.badge}</span>
-        </div>
-        <div class="situation-enonce">${sit.enonce}</div>
-        <div class="situation-body">
-    `;
-    sit.questions.forEach((q, qIdx) => {
-      const key = `${sIdx}-${qIdx}`;
+    if (s.timeline) {
+      html += `<div class="timeline-instruction">Glissez-déposez les 5 événements pour les remettre dans l'ordre chronologique :</div>
+               <ul class="timeline" id="timeline-${si}"></ul>
+               <div class="tl-feedback" id="tlfb-${si}"></div>`;
+    }
+
+    s.questions.forEach((q, qi) => {
       html += `
-        <div class="sub-q">
-          <div class="sub-q-label"><span class="dot">${qIdx + 1}</span>${q.label}</div>
-          <div class="sub-q-text">${q.text}</div>
-      `;
-      if (q.type === "radio") {
-        html += `<div class="radio-list" id="list-${key}">`;
-        q.options.forEach((opt, oIdx) => {
-          html += `
-            <div class="radio-item" data-key="${key}" data-idx="${oIdx}" onclick="selectRadio('${key}', ${oIdx})">
-              <span class="radio-marker"></span>
+        <div class="question" id="q-${si}-${qi}">
+          <span class="q-label">${q.label}</span>
+          <div class="q-text">${q.text}</div>
+          <div class="options">`;
+      q.options.forEach((opt, oi) => {
+        html += `
+            <label class="option" id="opt-${si}-${qi}-${oi}">
+              <input type="radio" name="q-${si}-${qi}" value="${oi}" onchange="onPick(${si},${qi},${oi})">
               <span>${opt}</span>
-            </div>
-          `;
-        });
-        html += `</div>`;
-      } else { // check
-        html += `<div class="check-list" id="list-${key}">`;
-        q.options.forEach((opt, oIdx) => {
-          html += `
-            <div class="check-item" data-key="${key}" data-idx="${oIdx}" onclick="toggleCheck('${key}', ${oIdx})">
-              <span class="check-marker"></span>
-              <span>${opt}</span>
-            </div>
-          `;
-        });
-        html += `</div>`;
-      }
-      html += `<div class="feedback" id="fb-${key}"></div></div>`;
+            </label>`;
+      });
+      html += `</div>
+          <div class="explanation" id="exp-${si}-${qi}"></div>
+        </div>`;
     });
-    html += `</div></div>`;
+
+    html += `<button class="btn-validate" id="valbtn-${si}" onclick="validateScenario(${si})" disabled>Valider le scénario ${si + 1}</button>
+      </div>`;
+    sc.innerHTML = html;
+    c.appendChild(sc);
   });
 
-  container.innerHTML = html;
-  updateProgress();
+  // init timelines (shuffle)
+  SITUATIONS.forEach((s, si) => { if (s.timeline) buildTimeline(si); });
 }
 
-function selectRadio(key, oIdx) {
-  if (state.validated) return;
-  state.answers[key] = oIdx;
-  document.querySelectorAll(`.radio-item[data-key="${key}"]`).forEach(el => {
-    el.classList.toggle("selected", parseInt(el.dataset.idx) === oIdx);
-  });
-  updateProgress();
+function onPick(si, qi, oi) {
+  if (state.validated[si]) return;
+  state.answers[`s${si}q${qi}`] = oi;
+  checkScenarioReady(si);
 }
 
-function toggleCheck(key, oIdx) {
-  if (state.validated) return;
-  if (!Array.isArray(state.answers[key])) state.answers[key] = [];
-  const arr = state.answers[key];
-  const i = arr.indexOf(oIdx);
-  if (i >= 0) arr.splice(i, 1); else arr.push(oIdx);
-  if (arr.length === 0) delete state.answers[key];
-
-  document.querySelectorAll(`.check-item[data-key="${key}"]`).forEach(el => {
-    const idx = parseInt(el.dataset.idx);
-    const isOn = state.answers[key] && state.answers[key].includes(idx);
-    el.classList.toggle("selected", isOn);
-  });
-  updateProgress();
-}
-
-function updateProgress() {
-  const count = Object.keys(state.answers).length;
-  const pct = (count / TOTAL_Q) * 100;
-  document.getElementById("progress-fill").style.width = pct + "%";
-  document.getElementById("progress-text").textContent = `${count} / ${TOTAL_Q} réponse${count > 1 ? "s" : ""} fournie${count > 1 ? "s" : ""}`;
-  document.getElementById("btn-validate").disabled = (count !== TOTAL_Q);
+function checkScenarioReady(si) {
+  const s = SITUATIONS[si];
+  const allAnswered = s.questions.every((q, qi) => state.answers[`s${si}q${qi}`] !== undefined);
+  const timelineOk = !s.timeline || true; // la frise peut toujours être validée dans son état courant
+  const btn = document.getElementById(`valbtn-${si}`);
+  if (btn) btn.disabled = !(allAnswered && timelineOk);
 }
 
 /* ════════════════════════════════════════════════════════════
-   VALIDATION + SCORING
+   FRISE — DRAG & DROP
    ════════════════════════════════════════════════════════════ */
-function validateQuiz() {
-  if (state.validated) return;
-  state.validated = true;
-  let score = 0;
-
-  SITUATIONS.forEach((sit, sIdx) => {
-    sit.questions.forEach((q, qIdx) => {
-      const key = `${sIdx}-${qIdx}`;
-      const ans = state.answers[key];
-      let isCorrect = false;
-
-      if (q.type === "radio") {
-        isCorrect = (ans === q.correct);
-        document.querySelectorAll(`.radio-item[data-key="${key}"]`).forEach(el => {
-          const idx = parseInt(el.dataset.idx);
-          el.classList.add("locked");
-          el.style.cursor = "default";
-          el.classList.remove("selected");
-          if (idx === q.correct) {
-            el.classList.add("correct");
-          } else if (idx === ans) {
-            el.classList.add("wrong");
-          }
-        });
-      } else { // check : tout-ou-rien
-        const userSet = (ans || []).slice().sort();
-        const goodSet = q.correctSet.slice().sort();
-        isCorrect = (userSet.length === goodSet.length && userSet.every((v, i) => v === goodSet[i]));
-        document.querySelectorAll(`.check-item[data-key="${key}"]`).forEach(el => {
-          const idx = parseInt(el.dataset.idx);
-          el.classList.add("locked");
-          el.style.cursor = "default";
-          el.classList.remove("selected");
-          const inGood = q.correctSet.includes(idx);
-          const inUser = (ans || []).includes(idx);
-          if (inGood && inUser) el.classList.add("correct");
-          else if (!inGood && inUser) el.classList.add("wrong");
-          else if (inGood && !inUser) el.classList.add("missed");
-        });
-      }
-
-      if (isCorrect) score++;
-      const fb = document.getElementById(`fb-${key}`);
-      fb.classList.add("show");
-      if (isCorrect) {
-        fb.classList.add("ok");
-        fb.innerHTML = `<strong>✓ Bonne réponse</strong>${q.explanation}`;
-      } else if (q.type === "check" && (ans || []).some(x => q.correctSet.includes(x))) {
-        fb.classList.add("partial");
-        fb.innerHTML = `<strong>~ Réponse partielle</strong>${q.explanation}<br><em style="display:block;margin-top:6px;font-size:11px;">Légende : vert = bon choix, jaune = oubli, rouge = mauvais choix.</em>`;
-      } else {
-        fb.classList.add("ko");
-        fb.innerHTML = `<strong>✗ Mauvaise réponse</strong>${q.explanation}`;
-      }
-    });
-  });
-
-  state.score = score;
-  showResults();
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  // éviter l'ordre déjà correct au départ
+  return a;
 }
 
-function showResults() {
-  document.getElementById("screen-quiz").style.display = "none";
-  document.getElementById("screen-result").style.display = "block";
+function buildTimeline(si) {
+  const s = SITUATIONS[si];
+  const ul = document.getElementById(`timeline-${si}`);
+  ul.innerHTML = '';
+  let order = shuffle(s.timeline.events);
+  if (order.map(e => e.id).join('') === s.timeline.correctOrder.join('')) {
+    order = order.reverse();
+  }
+  order.forEach(ev => {
+    const li = document.createElement('li');
+    li.className = 'tl-item';
+    li.draggable = true;
+    li.dataset.id = ev.id;
+    li.innerHTML = `
+      <span class="tl-handle">⠿</span>
+      <div class="tl-content">
+        <span class="tl-id">${ev.id}</span><span class="tl-date">${ev.date}</span>
+        <div class="tl-desc">${ev.desc}</div>
+      </div>`;
+    ul.appendChild(li);
+  });
+  enableDrag(ul);
+}
 
-  const score = state.score;
-  const total = TOTAL_Q;
-  const pct = (score / total) * 100;
+function enableDrag(ul) {
+  let dragEl = null;
+  ul.querySelectorAll('.tl-item').forEach(item => {
+    item.addEventListener('dragstart', () => { dragEl = item; item.classList.add('dragging'); });
+    item.addEventListener('dragend', () => { item.classList.remove('dragging'); dragEl = null; });
+    item.addEventListener('dragover', e => {
+      e.preventDefault();
+      const after = getDragAfter(ul, e.clientY);
+      ul.querySelectorAll('.tl-item').forEach(i => i.classList.remove('over'));
+      if (after) after.classList.add('over');
+      if (after == null) ul.appendChild(dragEl);
+      else ul.insertBefore(dragEl, after);
+    });
+    item.addEventListener('drop', e => { e.preventDefault(); ul.querySelectorAll('.tl-item').forEach(i => i.classList.remove('over')); });
+  });
+}
 
-  document.getElementById("score-value").textContent = `${score}/${total}`;
+function getDragAfter(ul, y) {
+  const els = [...ul.querySelectorAll('.tl-item:not(.dragging)')];
+  return els.reduce((closest, child) => {
+    const box = child.getBoundingClientRect();
+    const offset = y - box.top - box.height / 2;
+    if (offset < 0 && offset > closest.offset) return { offset, element: child };
+    return closest;
+  }, { offset: -Infinity }).element;
+}
 
-  const circle = document.getElementById("score-circle");
-  const msg = document.getElementById("result-message");
-  const detail = document.getElementById("result-detail");
-  circle.className = "score-circle";
+/* ════════════════════════════════════════════════════════════
+   VALIDATION D'UN SCÉNARIO
+   ════════════════════════════════════════════════════════════ */
+function validateScenario(si) {
+  const s = SITUATIONS[si];
+  state.validated[si] = true;
 
-  if (pct >= 90) {
-    circle.classList.add("excellent");
-    msg.textContent = "Excellent !";
-    detail.textContent = "Vous maîtrisez le choix de la juridiction et les conditions de recevabilité de l'injonction de payer.";
-  } else if (pct >= 70) {
-    circle.classList.add("good");
-    msg.textContent = "Bon résultat";
-    detail.textContent = "Bonne maîtrise globale, quelques points à consolider en revoyant les réponses détaillées.";
-  } else if (pct >= 50) {
-    circle.classList.add("average");
-    msg.textContent = "Résultat moyen";
-    detail.textContent = "Acquis partiels. Une révision du cours sur la compétence et la recevabilité est recommandée.";
-  } else {
-    circle.classList.add("poor");
-    msg.textContent = "Insuffisant";
-    detail.textContent = "Reprenez le chapitre sur l'injonction de payer puis refaites l'exercice.";
+  // QCM
+  s.questions.forEach((q, qi) => {
+    const chosen = state.answers[`s${si}q${qi}`];
+    q.options.forEach((opt, oi) => {
+      const lab = document.getElementById(`opt-${si}-${qi}-${oi}`);
+      lab.classList.add('locked');
+      const input = lab.querySelector('input'); input.disabled = true;
+      if (oi === q.correct) lab.classList.add('correct');
+      else if (oi === chosen) lab.classList.add('wrong');
+    });
+    const exp = document.getElementById(`exp-${si}-${qi}`);
+    const ok = chosen === q.correct;
+    exp.classList.add('show', ok ? 'ok' : 'ko');
+    exp.innerHTML = `<strong>${ok ? '✓ Correct.' : '✗ Réponse attendue : ' + String.fromCharCode(97 + q.correct) + ')'}</strong> ${q.explanation}<span class="memo">${q.memo}</span>`;
+  });
+
+  // Frise
+  if (s.timeline) {
+    const ul = document.getElementById(`timeline-${si}`);
+    const current = [...ul.querySelectorAll('.tl-item')].map(i => i.dataset.id);
+    const correct = s.timeline.correctOrder;
+    let allGood = true;
+    [...ul.querySelectorAll('.tl-item')].forEach((item, idx) => {
+      item.draggable = false; item.style.cursor = 'default';
+      if (current[idx] === correct[idx]) item.classList.add('tl-correct');
+      else { item.classList.add('tl-incorrect'); allGood = false; }
+    });
+    state.timelineCorrect = allGood;
+    const fb = document.getElementById(`tlfb-${si}`);
+    fb.classList.add('show', allGood ? 'ok' : 'ko');
+    fb.innerHTML = allGood
+      ? "✓ Chronologie correcte : A → B → C → D → E."
+      : "✗ Ordre attendu : A (ordonnance) → B (signification à domicile) → C (opposition par LRAR) → D (saisie-attribution à personne) → E (nouvelle opposition).";
   }
 
-  // récap détaillé
-  let dHtml = '<h3 style="font-size:15px;color:#1e3c72;margin-bottom:14px;">Récapitulatif par situation</h3>';
-  SITUATIONS.forEach((sit, sIdx) => {
-    let sitOk = 0;
-    sit.questions.forEach((q, qIdx) => {
-      const key = `${sIdx}-${qIdx}`;
-      const ans = state.answers[key];
-      let isCorrect = false;
-      if (q.type === "radio") isCorrect = (ans === q.correct);
-      else {
-        const userSet = (ans || []).slice().sort();
-        const goodSet = q.correctSet.slice().sort();
-        isCorrect = (userSet.length === goodSet.length && userSet.every((v, i) => v === goodSet[i]));
-      }
-      if (isCorrect) sitOk++;
-    });
-    const color = sitOk === sit.questions.length ? "#28a745" : (sitOk === 0 ? "#dc3545" : "#f39c12");
-    dHtml += `
-      <div class="recap-block" style="border-left-color:${color};">
-        <div class="recap-title">${sit.label} — ${sitOk}/${sit.questions.length}</div>
-    `;
-    sit.questions.forEach((q, qIdx) => {
-      const key = `${sIdx}-${qIdx}`;
-      const ans = state.answers[key];
-      let isCorrect = false;
-      if (q.type === "radio") isCorrect = (ans === q.correct);
-      else {
-        const userSet = (ans || []).slice().sort();
-        const goodSet = q.correctSet.slice().sort();
-        isCorrect = (userSet.length === goodSet.length && userSet.every((v, i) => v === goodSet[i]));
-      }
-      const icon = isCorrect ? "✓" : "✗";
-      const iconColor = isCorrect ? "#28a745" : "#dc3545";
-      dHtml += `<div class="recap-line"><span style="color:${iconColor};font-weight:700;">${icon}</span> <span class="lbl">${q.label}</span> — ${q.text}</div>`;
-    });
-    dHtml += `</div>`;
-  });
-  document.getElementById("detailed-results").innerHTML = dHtml;
+  document.getElementById(`valbtn-${si}`).disabled = true;
+  document.getElementById(`valbtn-${si}`).textContent = `Scénario ${si + 1} validé ✓`;
+  checkAllValidated();
+}
+
+function checkAllValidated() {
+  const allDone = SITUATIONS.every((s, si) => state.validated[si]);
+  document.getElementById('btn-finish').disabled = !allDone;
+  if (allDone) document.getElementById('finish-hint').textContent = "Tous les scénarios sont validés — vous pouvez consulter votre résultat.";
 }
 
 /* ════════════════════════════════════════════════════════════
-   PDF
+   SCORE & RÉSULTATS
+   ════════════════════════════════════════════════════════════ */
+function computeScore() {
+  let score = 0;
+  SITUATIONS.forEach((s, si) => {
+    s.questions.forEach((q, qi) => { if (state.answers[`s${si}q${qi}`] === q.correct) score++; });
+    if (s.timeline && state.timelineCorrect) score++;
+  });
+  return score;
+}
+
+function finishExercise() {
+  const score = computeScore();
+  const pct = Math.round((score / TOTAL_Q) * 100);
+  const circle = document.getElementById('score-circle');
+  let cls = 'poor', label = 'Insuffisant', msg = 'Reprenez les règles de computation et refaites l\'exercice.';
+  if (pct >= 90) { cls = 'excellent'; label = 'Excellent'; msg = 'Maîtrise complète des délais de forclusion et de caducité.'; }
+  else if (pct >= 70) { cls = 'good'; label = 'Bon résultat'; msg = 'Bonne maîtrise : attention aux pièges de prorogation et de point de départ.'; }
+  else if (pct >= 50) { cls = 'average'; label = 'Moyen'; msg = 'Les bases sont là, mais les cas de signification non faite à personne restent à consolider.'; }
+
+  circle.className = 'score-circle ' + cls;
+  document.getElementById('score-value').textContent = `${score}/${TOTAL_Q}`;
+  document.getElementById('score-pct').textContent = `${pct} %`;
+  document.getElementById('result-message').textContent = label;
+  document.getElementById('result-detail').textContent = msg;
+
+  renderRecap();
+  show('screen-results');
+}
+
+function renderRecap() {
+  const box = document.getElementById('detailed-results');
+  let html = '';
+  SITUATIONS.forEach((s, si) => {
+    html += `<div class="recap-block"><div class="recap-title">${s.label}</div>`;
+    s.questions.forEach((q, qi) => {
+      const chosen = state.answers[`s${si}q${qi}`];
+      const ok = chosen === q.correct;
+      html += `<div class="recap-line"><span class="lbl">${q.label} :</span> <span class="${ok ? 'ok' : 'ko'}">${ok ? '✓' : '✗'}</span> votre réponse : ${String.fromCharCode(97 + chosen)}) — attendu : ${String.fromCharCode(97 + q.correct)})</div>`;
+    });
+    if (s.timeline) {
+      const ok = state.timelineCorrect;
+      html += `<div class="recap-line"><span class="lbl">Frise chronologique :</span> <span class="${ok ? 'ok' : 'ko'}">${ok ? '✓' : '✗'}</span> ${ok ? 'ordre correct' : 'ordre incorrect (attendu A→B→C→D→E)'}</div>`;
+    }
+    html += `</div>`;
+  });
+  box.innerHTML = html;
+}
+
+function restartExercise() {
+  state.answers = {}; state.validated = {}; state.timelineCorrect = null;
+  document.getElementById('btn-finish').disabled = true;
+  document.getElementById('finish-hint').textContent = "Validez chaque scénario pour débloquer votre résultat.";
+  renderScenarios();
+  show('screen-exercise');
+}
+
+/* ════════════════════════════════════════════════════════════
+   ATTESTATION PDF (jsPDF)
    ════════════════════════════════════════════════════════════ */
 function generatePDF() {
   if (state.pdfGenerated) return;
-
   const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({ unit: "mm", format: "a4" });
+  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
   const pageW = doc.internal.pageSize.getWidth();
-  const pageH = doc.internal.pageSize.getHeight();
-  const margin = 18;
-  let y = 0;
+  const margin = 16;
+  let y = 16;
 
-  const addFooter = () => {
-    const totalPages = doc.internal.getNumberOfPages();
-    for (let i = 1; i <= totalPages; i++) {
-      doc.setPage(i);
-      doc.setFont("helvetica", "italic");
-      doc.setFontSize(8);
-      doc.setTextColor(150, 150, 150);
-      doc.text(`Page ${i} / ${totalPages}  —  Module Recouvrement — Cas pratique Injonction de payer`, pageW / 2, pageH - 8, { align: "center" });
-    }
-  };
-
-  const ensureSpace = (needed) => {
-    if (y + needed > pageH - 20) {
-      doc.addPage();
-      y = margin;
-    }
-  };
-
-  // ── Bandeau en-tête ────────────────────────────────
+  // En-tête
   doc.setFillColor(30, 60, 114);
-  doc.rect(0, 0, pageW, 38, "F");
+  doc.rect(0, 0, pageW, 38, 'F');
   doc.setTextColor(255, 255, 255);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(9);
-  doc.text("MODULE RECOUVREMENT — INJONCTION DE PAYER", margin, 14);
-  doc.setFontSize(16);
-  doc.text("Attestation — Cas pratique « Choisir la bonne juridiction »", margin, 24);
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(10);
-  doc.text("3 mini-situations · Juridiction, recevabilité et pièces", margin, 32);
+  doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
+  doc.text("TMK PERFORMANCES · CONCILIAN · RECOUVREMENT", margin, 14);
+  doc.setFontSize(15);
+  doc.text("Attestation — Exercice 3b « Calcul des délais »", margin, 24);
+  doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
+  doc.text("Forclusion · Caducité · Opposition tardive — 4 scénarios", margin, 32);
 
   y = 50;
-
-  // ── Identité ────────────────────────────────────────
+  // Identité
   doc.setFillColor(240, 244, 249);
-  doc.rect(margin, y, pageW - 2 * margin, 26, "F");
-  doc.setTextColor(30, 60, 114);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(11);
+  doc.rect(margin, y, pageW - 2 * margin, 26, 'F');
+  doc.setTextColor(30, 60, 114); doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
   doc.text("Stagiaire", margin + 4, y + 7);
-  doc.setFont("helvetica", "normal");
-  doc.setTextColor(40, 40, 40);
-  doc.setFontSize(12);
+  doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40); doc.setFontSize(12);
   doc.text(`${state.prenom} ${state.nom}`, margin + 4, y + 15);
-  doc.setFontSize(9);
-  doc.setTextColor(100, 100, 100);
-  const dateStr = state.dateQuiz.toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
-  const timeStr = state.dateQuiz.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-  doc.text(`Cas pratique réalisé le ${dateStr} à ${timeStr}`, margin + 4, y + 22);
+  doc.setFontSize(9); doc.setTextColor(100, 100, 100);
+  const dateStr = state.dateQuiz.toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
+  const timeStr = state.dateQuiz.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  doc.text(`Exercice réalisé le ${dateStr} à ${timeStr}`, margin + 4, y + 22);
 
   y += 36;
+  // Score
+  const score = computeScore();
+  const pct = Math.round((score / TOTAL_Q) * 100);
+  let sc = [220, 53, 69], lbl = 'Insuffisant';
+  if (pct >= 90) { sc = [40, 167, 69]; lbl = 'Excellent'; }
+  else if (pct >= 70) { sc = [30, 60, 114]; lbl = 'Bon résultat'; }
+  else if (pct >= 50) { sc = [243, 156, 18]; lbl = 'Moyen'; }
+  doc.setFillColor(sc[0], sc[1], sc[2]);
+  doc.roundedRect(margin, y, pageW - 2 * margin, 20, 3, 3, 'F');
+  doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(14);
+  doc.text(`Score : ${score} / ${TOTAL_Q}  (${pct} %)`, margin + 4, y + 9);
+  doc.setFontSize(11); doc.text(`Appréciation : ${lbl}`, margin + 4, y + 16);
 
-  // ── Score global ────────────────────────────────────
-  const pct = Math.round((state.score / TOTAL_Q) * 100);
-  let scoreColor = [220, 53, 69], scoreLabel = "Insuffisant";
-  if (pct >= 90) { scoreColor = [40, 167, 69]; scoreLabel = "Excellent"; }
-  else if (pct >= 70) { scoreColor = [30, 60, 114]; scoreLabel = "Bon résultat"; }
-  else if (pct >= 50) { scoreColor = [243, 156, 18]; scoreLabel = "Moyen"; }
+  y += 30;
+  // Détail
+  doc.setTextColor(30, 60, 114); doc.setFont('helvetica', 'bold'); doc.setFontSize(12);
+  doc.text("Détail des réponses", margin, y);
+  y += 7;
+  doc.setFontSize(9.5);
 
-  doc.setFillColor(...scoreColor);
-  doc.rect(margin, y, pageW - 2 * margin, 28, "F");
-  doc.setTextColor(255, 255, 255);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(22);
-  doc.text(`${state.score} / ${TOTAL_Q}`, margin + 6, y + 13);
-  doc.setFontSize(11);
-  doc.text(`(${pct}%)`, margin + 6, y + 22);
-  doc.setFontSize(13);
-  doc.text(scoreLabel, pageW - margin - 6, y + 17, { align: "right" });
-
-  y += 38;
-
-  // ── Détail par situation ────────────────────────────
-  SITUATIONS.forEach((sit, sIdx) => {
-    ensureSpace(20);
-    // bandeau situation
-    const sitColors = { commerce: [30, 60, 114], civile: [22, 160, 133], alim: [192, 57, 43] };
-    const c = sitColors[sit.id] || [30, 60, 114];
-    doc.setFillColor(...c);
-    doc.rect(margin, y, pageW - 2 * margin, 9, "F");
-    doc.setTextColor(255, 255, 255);
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(11);
-    doc.text(sit.label, margin + 4, y + 6.2);
-    doc.setFontSize(9);
-    doc.text(sit.badge, pageW - margin - 4, y + 6.2, { align: "right" });
-    y += 12;
-
-    sit.questions.forEach((q, qIdx) => {
-      const key = `${sIdx}-${qIdx}`;
-      const ans = state.answers[key];
-      let isCorrect = false, userTxt = "—", goodTxt = "";
-
-      if (q.type === "radio") {
-        isCorrect = (ans === q.correct);
-        userTxt = (ans !== undefined) ? q.options[ans] : "—";
-        goodTxt = q.options[q.correct];
-      } else {
-        const userSet = (ans || []).slice().sort();
-        const goodSet = q.correctSet.slice().sort();
-        isCorrect = (userSet.length === goodSet.length && userSet.every((v, i) => v === goodSet[i]));
-        userTxt = (ans && ans.length) ? ans.map(i => "• " + q.options[i]).join("\n") : "—";
-        goodTxt = q.correctSet.map(i => "• " + q.options[i]).join("\n");
-      }
-
-      const labelLines = doc.splitTextToSize(`${q.label} — ${q.text}`, pageW - 2 * margin - 8);
-      const userLines = doc.splitTextToSize(userTxt, pageW - 2 * margin - 10);
-      const goodLines = doc.splitTextToSize(goodTxt, pageW - 2 * margin - 10);
-      const explLines = doc.splitTextToSize(q.explanation, pageW - 2 * margin - 10);
-      const blockH = 7 + labelLines.length * 4 + 5 + userLines.length * 4 + 5 + goodLines.length * 4 + 5 + explLines.length * 4 + 6;
-
-      ensureSpace(blockH);
-
-      // barre couleur gauche
-      doc.setFillColor(isCorrect ? 40 : 220, isCorrect ? 167 : 53, isCorrect ? 69 : 69);
-      doc.rect(margin, y, 2, blockH - 3, "F");
-
-      // statut
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(10);
-      doc.setTextColor(isCorrect ? 21 : 114, isCorrect ? 87 : 28, isCorrect ? 36 : 36);
-      doc.text(isCorrect ? "[OK]" : "[X]", margin + 5, y + 5);
-      doc.setTextColor(60, 60, 60);
-      doc.text(labelLines, margin + 16, y + 5);
-      let yy = y + 5 + labelLines.length * 4 + 2;
-
-      // votre réponse
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(9);
-      doc.setTextColor(100, 100, 100);
-      doc.text("Votre réponse :", margin + 5, yy);
-      yy += 4;
-      doc.setFont("helvetica", "normal");
-      doc.setTextColor(60, 60, 60);
-      doc.text(userLines, margin + 8, yy);
-      yy += userLines.length * 4 + 2;
-
-      // bonne réponse
-      doc.setFont("helvetica", "bold");
-      doc.setTextColor(40, 100, 60);
-      doc.text("Bonne réponse :", margin + 5, yy);
-      yy += 4;
-      doc.setFont("helvetica", "normal");
-      doc.setTextColor(40, 100, 60);
-      doc.text(goodLines, margin + 8, yy);
-      yy += goodLines.length * 4 + 2;
-
-      // explication
-      doc.setFont("helvetica", "italic");
-      doc.setFontSize(9);
-      doc.setTextColor(90, 90, 90);
-      doc.text(explLines, margin + 5, yy);
-
-      y += blockH;
+  SITUATIONS.forEach((s, si) => {
+    doc.setFont('helvetica', 'bold'); doc.setTextColor(30, 60, 114);
+    if (y > 270) { doc.addPage(); y = 20; }
+    doc.text(s.label, margin, y); y += 5;
+    doc.setFont('helvetica', 'normal'); doc.setTextColor(40, 40, 40);
+    s.questions.forEach((q, qi) => {
+      const chosen = state.answers[`s${si}q${qi}`];
+      const ok = chosen === q.correct;
+      if (y > 278) { doc.addPage(); y = 20; }
+      const line = `${q.label} : ${ok ? 'OK' : 'KO'} — réponse ${String.fromCharCode(97 + chosen)}) / attendu ${String.fromCharCode(97 + q.correct)})`;
+      doc.setTextColor(ok ? 28 : 179, ok ? 90 : 37, ok ? 50 : 58);
+      doc.text(line, margin + 3, y); y += 5;
     });
-
-    y += 4;
+    if (s.timeline) {
+      if (y > 278) { doc.addPage(); y = 20; }
+      const ok = state.timelineCorrect;
+      doc.setTextColor(ok ? 28 : 179, ok ? 90 : 37, ok ? 50 : 58);
+      doc.text(`Frise : ${ok ? 'OK' : 'KO'} — ordre attendu A>B>C>D>E`, margin + 3, y); y += 5;
+    }
+    y += 2;
   });
 
-  addFooter();
+  doc.setTextColor(120, 120, 120); doc.setFontSize(8);
+  doc.text("Document généré automatiquement — Module Recouvrement 1/2.", margin, 290);
 
-  const safe = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]/g, "_");
-  const dateFile = state.dateQuiz.toISOString().slice(0, 10);
-  const filename = `Cas_pratique_Juridiction_${safe(state.nom)}_${safe(state.prenom)}_${dateFile}.pdf`;
-
-  doc.save(filename);
+  doc.save(`Attestation_Exercice3b_${state.nom}_${state.prenom}.pdf`);
 
   state.pdfGenerated = true;
-  document.getElementById("btn-pdf").disabled = true;
-  document.getElementById("btn-pdf").textContent = "✓ PDF déjà téléchargé";
-  document.getElementById("note-after-pdf").style.display = "block";
-}
-
-/* ════════════════════════════════════════════════════════════
-   REFAIRE
-   ════════════════════════════════════════════════════════════ */
-function restartQuiz() {
-  state.answers = {};
-  state.validated = false;
-  state.score = 0;
-  state.dateQuiz = new Date();
-
-  const dateStr = state.dateQuiz.toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
-  document.getElementById("date-quiz").textContent = dateStr;
-  document.getElementById("date-quiz-2").textContent = dateStr;
-
-  document.getElementById("screen-result").style.display = "none";
-  document.getElementById("screen-quiz").style.display = "block";
-
-  renderSituations();
+  document.getElementById('btn-pdf').disabled = true;
+  document.getElementById('note-after-pdf').style.display = 'block';
 }
 </script>
-
 </body>
 </html>
