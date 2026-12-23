@@ -311,15 +311,15 @@ const SITUATIONS = [
     questions: [
       {
         label: "Q2.1",
-        text: "La signification initiale du 3 avril (remise à une employée) a-t-elle fait courir le délai d'opposition ?",
+        text: "Un mois après la signification du 3 avril (remise à une employée), l'opposition est-elle fermée ?",
         options: [
-          "Oui, toute signification fait courir le délai d'un mois",
-          "Non : faute de signification à personne, le délai ne court qu'à compter du premier acte signifié à personne ou de la première mesure d'exécution rendant les biens indisponibles",
-          "Oui, à compter de la prise de connaissance effective par le gérant",
-          "Non, et aucun délai ne pourra jamais courir"
+          "Oui, l'opposition est toujours fermée un mois après la signification",
+          "Non : faute de signification à personne, l'opposition reste recevable jusqu'à un mois après le premier acte signifié à personne ou, à défaut, après la première mesure d'exécution rendant les biens indisponibles",
+          "Oui, si le gérant a eu connaissance de l'acte",
+          "Non, et l'opposition restera toujours possible"
         ],
         correct: 1,
-        explanation: "La signification n'a pas été faite à personne (remise à une employée). L'art. 1416 al. 2 CPC prévoit alors que le délai court à compter du premier acte signifié à personne ou, à défaut, de la première mesure d'exécution rendant indisponibles les biens du débiteur. La prise de connaissance effective par le gérant est sans incidence juridique.",
+        explanation: "La signification n'a pas été faite à personne (remise à une employée). Dans ce cas, l'opposition reste recevable jusqu'à un mois après le premier acte signifié à personne ou, à défaut, après la première mesure d'exécution rendant indisponibles les biens du débiteur (art. 1416 al. 2 CPC). La prise de connaissance effective par le gérant est sans incidence juridique.",
         memo: "💡 Signification à domicile ≠ signification à personne."
       },
       {
@@ -409,11 +409,11 @@ const SITUATIONS = [
         ],
         correct: 1,
         explanation: "La signification du 18 juin n'ayant PAS été faite à personne (remise à l'épouse), l'opposition reste recevable jusqu'à un mois après le premier acte signifié à personne (art. 1416 al. 2 CPC). Celle du 25 août est donc recevable, même si le premier mois est passé. L'opposition peut être formée par déclaration au greffe ou par LRAR — pas besoin d'huissier.",
-        memo: "💡 Le piège classique : confondre « délai écoulé » et « délai jamais déclenché »."
+        memo: "💡 Le piège classique : croire que l'opposition est toujours fermée un mois après la signification."
       },
       {
         label: "Q4.2",
-        text: "À partir de quel événement le délai d'opposition d'un mois a-t-il finalement commencé à courir ?",
+        text: "À partir de quel événement se calcule le dernier mois pour former opposition ?",
         options: [
           "À partir de la signification du 18 juin 2025 (événement B)",
           "À partir de la saisie-attribution signifiée à personne le 12 novembre 2025 (événement D)",
@@ -421,7 +421,7 @@ const SITUATIONS = [
           "Le délai n'a jamais couru, l'opposition est impossible"
         ],
         correct: 1,
-        explanation: "Sans signification à personne, le délai part du premier acte signifié à personne : ici, la saisie-attribution signifiée le 12 novembre 2025. Il expirait le 12 décembre 2025. L'opposition du 25 août était déjà recevable. Mais elle a été formée plus d'un mois après la signification du 18 juin : elle ne suspend pas automatiquement l'exécution (art. 1422 CPC). En pratique, dès l'avis d'opposition, on fait valider la suite avant de saisir.",
+        explanation: "Sans signification à personne, l'opposition reste recevable jusqu'à un mois après le premier acte signifié à personne : ici, la saisie-attribution du 12 novembre 2025, donc jusqu'au 12 décembre 2025. L'opposition du 25 août était déjà recevable. Mais elle a été formée plus d'un mois après la signification du 18 juin : elle ne suspend pas automatiquement l'exécution (art. 1422 CPC). En pratique, dès l'avis d'opposition, on fait valider la suite avant de saisir.",
         memo: "💡 La mesure d'exécution signifiée à personne ferme enfin la fenêtre d'opposition."
       }
     ]
