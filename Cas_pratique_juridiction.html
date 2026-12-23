@@ -223,7 +223,7 @@
         <h3>Rappel — les règles à mobiliser</h3>
         <ul>
           <li><strong>Délai d'opposition : 1 mois</strong> à compter de la signification de l'ordonnance <span class="art">(art. 1416 CPC)</span>.</li>
-          <li><strong>Point de départ :</strong> signification <em>à personne</em> → date de la signification. Signification <em>non faite à personne</em> → le délai ne court qu'à compter du premier acte signifié à personne, ou à défaut de la première mesure d'exécution rendant les biens indisponibles <span class="art">(art. 1416 al. 2 CPC)</span>.</li>
+          <li><strong>Point de départ :</strong> signification <em>à personne</em> → date de la signification. Signification <em>non faite à personne</em> → l'opposition reste recevable jusqu'à un mois après le premier acte signifié à personne ou, à défaut, après la première mesure d'exécution rendant les biens indisponibles <span class="art">(art. 1416 al. 2 CPC)</span>.</li>
           <li><strong>Ordonnance non avenue :</strong> elle doit être signifiée dans les <strong>3 mois</strong> de sa date si elle est rendue depuis le 1er septembre 2026, dans les <strong>6 mois</strong> si elle est plus ancienne <span class="art">(art. 1411 CPC)</span>.</li>
           <li><strong>Computation :</strong> de quantième à quantième ; le jour de l'acte ne compte pas ; si le délai expire un samedi, dimanche ou jour férié, il est prorogé au premier jour ouvrable suivant <span class="art">(art. 641 et 642 CPC)</span>.</li>
         </ul>
@@ -403,12 +403,12 @@ const SITUATIONS = [
         text: "L'opposition formée le 25 août 2025 (événement C) est-elle recevable ?",
         options: [
           "Oui, elle a été formée dans les 2 mois de la signification du 18 juin",
-          "Oui : la signification n'ayant pas été faite à personne, aucun délai d'opposition n'avait été déclenché, l'opposition reste recevable",
+          "Oui : la signification n'ayant pas été faite à personne, l'opposition reste recevable au-delà du premier mois",
           "Non, elle est tardive car formée plus d'un mois après la signification du 18 juin",
           "Non, car elle aurait dû être formée par acte de commissaire de justice"
         ],
         correct: 1,
-        explanation: "La signification du 18 juin n'ayant PAS été faite à personne (remise à l'épouse), elle n'a pas déclenché le délai d'opposition d'un mois (art. 1416 al. 2 CPC). L'opposition du 25 août est donc parfaitement recevable. Attention : ce n'est pas qu'elle « bénéficie d'un délai plus long », c'est que le délai n'est tout simplement pas encore parti. L'opposition peut être formée par déclaration au greffe ou par LRAR — pas besoin d'huissier.",
+        explanation: "La signification du 18 juin n'ayant PAS été faite à personne (remise à l'épouse), l'opposition reste recevable jusqu'à un mois après le premier acte signifié à personne (art. 1416 al. 2 CPC). Celle du 25 août est donc recevable, même si le premier mois est passé. L'opposition peut être formée par déclaration au greffe ou par LRAR — pas besoin d'huissier.",
         memo: "💡 Le piège classique : confondre « délai écoulé » et « délai jamais déclenché »."
       },
       {
@@ -421,7 +421,7 @@ const SITUATIONS = [
           "Le délai n'a jamais couru, l'opposition est impossible"
         ],
         correct: 1,
-        explanation: "Sans signification à personne, le délai part du premier acte signifié à personne : ici, la saisie-attribution signifiée le 12 novembre 2025. Il expirait le 12 décembre 2025. Mais l'opposition du 25 août était déjà recevable et suspendait l'exécution (art. 1422 CPC). En pratique, le créancier n'aurait donc pas dû saisir : dès l'avis d'opposition, on suspend l'exécution.",
+        explanation: "Sans signification à personne, le délai part du premier acte signifié à personne : ici, la saisie-attribution signifiée le 12 novembre 2025. Il expirait le 12 décembre 2025. L'opposition du 25 août était déjà recevable. Mais elle a été formée plus d'un mois après la signification du 18 juin : elle ne suspend pas automatiquement l'exécution (art. 1422 CPC). En pratique, dès l'avis d'opposition, on fait valider la suite avant de saisir.",
         memo: "💡 La mesure d'exécution signifiée à personne ferme enfin la fenêtre d'opposition."
       }
     ]
