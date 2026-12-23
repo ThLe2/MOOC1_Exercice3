@@ -193,7 +193,7 @@
   <div class="header">
     <div class="chapter-tag">Module 1/2 · Introduction d'une action en justice</div>
     <h1>Exercice 3b — Calcul des délais</h1>
-    <p>Forclusion, caducité, opposition tardive · 4 scénarios chronologiques</p>
+    <p>Signification, délai d'opposition, opposition tardive · 4 scénarios chronologiques</p>
   </div>
 
   <div class="body">
@@ -224,7 +224,7 @@
         <ul>
           <li><strong>Délai d'opposition : 1 mois</strong> à compter de la signification de l'ordonnance <span class="art">(art. 1416 CPC)</span>.</li>
           <li><strong>Point de départ :</strong> signification <em>à personne</em> → date de la signification. Signification <em>non faite à personne</em> → le délai ne court qu'à compter du premier acte signifié à personne, ou à défaut de la première mesure d'exécution rendant les biens indisponibles <span class="art">(art. 1416 al. 2 CPC)</span>.</li>
-          <li><strong>Caducité :</strong> l'ordonnance non signifiée dans les <strong>6 mois</strong> de sa date est <em>non avenue</em> <span class="art">(art. 1411 al. 2 CPC)</span>.</li>
+          <li><strong>Ordonnance non avenue :</strong> elle doit être signifiée dans les <strong>3 mois</strong> de sa date si elle est rendue depuis le 1er septembre 2026, dans les <strong>6 mois</strong> si elle est plus ancienne <span class="art">(art. 1411 CPC)</span>.</li>
           <li><strong>Computation :</strong> de quantième à quantième ; le jour de l'acte ne compte pas ; si le délai expire un samedi, dimanche ou jour férié, il est prorogé au premier jour ouvrable suivant <span class="art">(art. 641 et 642 CPC)</span>.</li>
         </ul>
       </div>
@@ -332,7 +332,7 @@ const SITUATIONS = [
           "Aucun nouveau délai ne court, l'opposition est forclose"
         ],
         correct: 1,
-        explanation: "La saisie-attribution est une mesure d'exécution rendant indisponibles les fonds. Elle est ici signifiée au gérant en personne le 11 juin 2026 : c'est cette date qui constitue le point de départ du délai. Si elle n'avait été signifiée qu'à domicile, c'est la date de la saisie elle-même (8 juin) qui aurait été retenue.",
+        explanation: "La saisie-attribution rend les fonds indisponibles. Elle est signifiée au gérant en personne le 11 juin 2026 : c'est le premier acte signifié à personne, et donc le point de départ du délai d'un mois (art. 1416 al. 2 CPC).",
         memo: "💡 La signification à personne d'une mesure d'exécution = double effet déclencheur."
       },
       {
@@ -352,8 +352,8 @@ const SITUATIONS = [
   },
   {
     id: "moyen2", cssClass: "moyen",
-    label: "Scénario 3 — Niveau moyen", badge: "Caducité — 6 mois",
-    enonce: `La société <strong>CONCILIAN</strong> obtient une ordonnance portant injonction de payer le <span class="date-key">15 mars 2025</span> contre Mme LEROY, pour une créance impayée de <strong>6 200 €</strong>.<br><br>Pour des raisons internes (changement d'huissier, dossier égaré), l'ordonnance n'est signifiée à Mme LEROY que le <span class="date-key">22 septembre 2025</span>, à son domicile, en mains propres.<br><br>Mme LEROY consulte un avocat et envisage de former opposition.`,
+    label: "Scénario 3 — Niveau moyen", badge: "Ordonnance de 2025 : 6 mois",
+    enonce: `La société <strong>CONCILIAN</strong> obtient une ordonnance portant injonction de payer le <span class="date-key">15 mars 2025</span> contre Mme LEROY, pour une créance impayée de <strong>6 200 €</strong>.<br><br>Pour des raisons internes (changement de commissaire de justice, dossier égaré), l'ordonnance n'est signifiée à Mme LEROY que le <span class="date-key">22 septembre 2025</span>, à son domicile, en mains propres.<br><br>Mme LEROY consulte un avocat et envisage de former opposition.`,
     questions: [
       {
         label: "Q3.1",
@@ -365,8 +365,8 @@ const SITUATIONS = [
           "Cela dépend de l'accord de Mme LEROY"
         ],
         correct: 1,
-        explanation: "L'art. 1411 al. 2 CPC est sans ambiguïté : l'ordonnance d'injonction de payer est non avenue si elle n'a pas été signifiée dans les six mois de sa date. L'ordonnance du 15 mars 2025 devait être signifiée au plus tard le 15 septembre 2025. La signification du 22 septembre est tardive : l'ordonnance est privée d'effet, peu importe qu'elle soit régulière en la forme.",
-        memo: "💡 La caducité des 6 mois est automatique : pas besoin de la faire constater."
+        explanation: "L'ordonnance date du 15 mars 2025 : elle devait être signifiée dans les six mois, au plus tard le 15 septembre 2025. Signifiée le 22 septembre, elle est non avenue (art. 1411 CPC). Attention : pour les ordonnances rendues à compter du 1er septembre 2026, le délai n'est plus que de trois mois.",
+        memo: "💡 Premier réflexe : regarder la date de l'ordonnance. 3 mois depuis le 1er septembre 2026, 6 mois avant."
       },
       {
         label: "Q3.2",
@@ -378,8 +378,8 @@ const SITUATIONS = [
           "Le 31 décembre 2025"
         ],
         correct: 1,
-        explanation: "Le délai de 6 mois se compte de quantième à quantième à partir de la date de l'ordonnance : du 15 mars au 15 septembre 2025 inclus. C'est un délai préfix, non susceptible de prorogation conventionnelle. Conséquence : le créancier n'a plus de titre et doit présenter une nouvelle requête (si la créance reste fondée et non prescrite) ou choisir une autre voie.",
-        memo: "💡 Poser une alerte à J-30 et J-15 du délai de 6 mois dès l'obtention de l'ordonnance."
+        explanation: "Pour cette ordonnance de 2025, le délai de six mois va du 15 mars au 15 septembre 2025 inclus. Le créancier n'a plus de titre et doit déposer une nouvelle requête, si sa créance n'est pas prescrite, ou choisir une autre voie. Pour une ordonnance rendue à compter du 1er septembre 2026, le délai serait de trois mois.",
+        memo: "💡 Poser une alerte à J-30 et J-15 du délai de signification dès l'obtention de l'ordonnance."
       }
     ]
   },
@@ -421,7 +421,7 @@ const SITUATIONS = [
           "Le délai n'a jamais couru, l'opposition est impossible"
         ],
         correct: 1,
-        explanation: "À défaut d'acte signifié à personne, le délai court à compter de la première mesure d'exécution rendant les biens indisponibles, signifiée à personne (art. 1416 al. 2 CPC) : ici la saisie-attribution du 12 novembre 2025. Le délai d'un mois expirait donc le 12 décembre 2025. La nouvelle opposition du 8 décembre (événement E) est ainsi formée dans les délais — et de toute façon, l'opposition du 25 août était déjà recevable.",
+        explanation: "Sans signification à personne, le délai part du premier acte signifié à personne : ici, la saisie-attribution signifiée le 12 novembre 2025. Il expirait le 12 décembre 2025. Mais l'opposition du 25 août était déjà recevable et suspendait l'exécution (art. 1422 CPC). En pratique, le créancier n'aurait donc pas dû saisir : dès l'avis d'opposition, on suspend l'exécution.",
         memo: "💡 La mesure d'exécution signifiée à personne ferme enfin la fenêtre d'opposition."
       }
     ]
@@ -723,7 +723,7 @@ function generatePDF() {
   doc.setFontSize(15);
   doc.text("Attestation — Exercice 3b « Calcul des délais »", margin, 24);
   doc.setFont('helvetica', 'normal'); doc.setFontSize(10);
-  doc.text("Forclusion · Caducité · Opposition tardive — 4 scénarios", margin, 32);
+  doc.text("Signification · Délai d'opposition — 4 scénarios", margin, 32);
 
   y = 50;
   // Identité
